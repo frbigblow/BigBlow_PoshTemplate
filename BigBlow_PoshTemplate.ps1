@@ -1,10 +1,55 @@
 ﻿<#
-    Name        : BigBlow_PoshTemplate
-    Version     : 1.0.0
-    Author      : frbigblow
-    Repository  : https://github.com/frbigblow/BigBlow_PoshTemplate
-    Description : Reusable WinForms template for small Windows desktop utilities (ps1 or ps2exe).
+  BigBlow_PoshTemplate.ps1 - Reusable WinForms template for small Windows desktop utilities (ps1 or ps2exe).
+
+  # --- Properties ---
+  Title       : BigBlow_PoshTemplate
+  Description : Reusable WinForms template for small Windows desktop utilities (ps1 or ps2exe).
+  Version     : 1.0.0					# File and product version (1 to 4 numbers)
+  Product     :							# Product name (empty = Title)
+  Author      :	frbigblow				# fills Company and Copyright when they are empty
+  Company     :							# Publisher / company
+  Copyright   :							# empty = (c) year + Author
+  Trademark   :							# Legal trademarks
+  Repository  : https://github.com/frbigblow/BigBlow_PoshTemplate
+
+  # --- Files (paths relative to the script folder) ---
+  Icon        :							# .ico (empty = MyScript.ico if present)
+  Output      :							# exe name or path (empty = MyScript.exe)
+  EmbedFiles  :							# target=source ; target=source  (extracted at startup)
+
+  # --- Options yes / no (empty = no) ---
+  NoConsole       :	yes						# no console window (GUI scripts)
+  ConHost         :							# force conhost instead of Windows Terminal
+  RequireAdmin    :							# ask for elevation (UAC) at startup
+  DPIAware        :							# sharp display with Windows scaling
+  LongPaths       :							# paths longer than 260 characters
+  SupportOS       :							# declare support for recent Windows versions
+  Virtualize      :							# registry/file virtualization (not with RequireAdmin)
+  NoOutput        :							# no standard output
+  NoError         :							# no error output
+  NoVisualStyles  :							# classic Windows style (with NoConsole)
+  ExitOnCancel    :							# exit when Cancel is clicked on an input prompt
+  ConfigFile      :							# generate an .exe.config file
+  UnicodeEncoding :							# Unicode console output
+  CredentialGUI   :							# Get-Credential as a window (console mode)
+  PrepareDebug    :							# data needed to debug the exe
+
+  # --- Misc ---
+  Arch        :							# x64, x86 or empty (automatic)
+  Thread      : STA						# STA (default, required by WinForms) or MTA
+  LCID        :							# exe language, e.g. 1033 = English, 1036 = French
+ 
+  # --- Description ---
+  What the template already does :
+	- First launch installer, autostart, shortcuts, tray icon
+	- Settings window, JSON configuration
+	- Languages and themes (English and dark built in, others downloaded from GitHub)
+	- Update check and automatic update from GitHub releases
+	- DPI scaling, hidden console, memory trimming
+	- Works as .ps1 or compiled with ps2exe (-noConsole -STA)
+	
 #>
+
 # param() must be the first statement of a PowerShell script, so it sits above the EDIT ME zone.
 param(
     [switch]$Relaunched,
