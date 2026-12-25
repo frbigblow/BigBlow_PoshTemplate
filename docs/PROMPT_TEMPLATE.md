@@ -32,8 +32,6 @@ I have a PowerShell 5.1 WinForms template script (attached). Use it to build a n
 ## Deliverables
 - The complete `.ps1` script
 - A zip for the GitHub repo: script, `lang/`, `themes/`, short `README.md` and `docs/DOCUMENTATION.md`
-- The ps2exe command
-- Talk to me in French.
 
 ---
 
